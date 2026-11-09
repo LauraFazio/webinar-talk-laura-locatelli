@@ -1,7 +1,7 @@
 /**
  * MLC Webinar Handler — Vercel Serverless Function (Node.js runtime)
  * Event: "Dalle slide alla scena" — Laura Locatelli × Maurizio La Cava
- * Date:  25 November 2026 (moved from 17 Nov; AC tag keeps its original name), 12:00–13:00 CET
+ * Date:  25 November 2026 (moved from 17 Nov; AC tag 992 renamed to 2026_11_25), 12:00–13:00 CET
  *
  * Flow: upsert contact → add to list WEBINARS → apply tag with DELETE + RE-ADD
  * (the delete + re-add is mandatory: ActiveCampaign's "Tag is added" trigger is
@@ -11,7 +11,7 @@
  *   AC_API_URL      e.g. https://mlcpresentations.api-us1.com
  *   AC_API_KEY      ActiveCampaign API key
  *   AC_LIST_NAME    WEBINARS                            (verified: list id 31)
- *   AC_TAG_NAME     [registered] 2026_11_17_TalkLaura   (optional, defaults below)
+ *   AC_TAG_NAME     [registered] 2026_11_25_TalkLaura   (optional, defaults below)
  *   ALLOWED_ORIGIN  https://talk.mlcpresentations.com
  *   SETUP_TOKEN     random string, used once for /api/webinar-handler?setup=1&token=...
  */
@@ -22,7 +22,7 @@ const LIST_NAME = process.env.AC_LIST_NAME || 'WEBINARS';
 // Convention verified against the MLC account: [registered] 2026_07_15_TalkJosh,
 // [registered] 2026_02_05_TalkCole, [registered] 2026_04_02_TalkAL,
 // [registered] 2026_09_16_TalkRolly. Tag for this event already created in AC (id 992).
-const TAG_NAME = process.env.AC_TAG_NAME || '[registered] 2026_11_17_TalkLaura';
+const TAG_NAME = process.env.AC_TAG_NAME || '[registered] 2026_11_25_TalkLaura';
 const TAG_DESCRIPTION = 'Iscritti al Talk MLC con Laura Locatelli - ' + TAG_NAME;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const SETUP_TOKEN = process.env.SETUP_TOKEN || '';
