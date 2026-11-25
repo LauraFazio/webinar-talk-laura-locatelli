@@ -195,6 +195,9 @@ header{
   padding:34px 32px 30px;box-shadow:var(--shadow-card);
 }
 .form-card h3{margin-bottom:8px;}
+.closed-card{text-align:center;}
+.closed-card .success-tick{font-size:1.2rem;}
+.closed-card .form-sub{margin-bottom:0;}
 .form-card .form-sub{font-size:.95rem;margin-bottom:24px;}
 
 .field{margin-bottom:16px;}
@@ -318,7 +321,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
       <img src="assets/logo-mlc.png" alt="MLC Presentation Design Consulting">
     </a>
     <span class="podcast-label">MLC Podcast</span>
-    <a href="#formanchor" class="btn btn-yellow btn-sm">Riserva il mio posto</a>
+    <a href="#formanchor" class="btn btn-yellow btn-sm">Registrazione in arrivo</a>
   </div>
 </header>
 
@@ -353,7 +356,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
       </div>
 
       <div class="hero-cta-row">
-        <a href="#formanchor" class="btn btn-yellow">Riserva il mio posto &rarr;</a>
+        <a href="#formanchor" class="btn btn-yellow">Registrazione in arrivo &rarr;</a>
         <span class="hero-meta">Gratis · Live · 1 ora · 25 novembre, ore 12:00</span>
       </div>
     </div>
@@ -369,49 +372,17 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
   <div class="wrap reg-grid">
 
     <div class="reg-copy">
-      <h2>Riserva il tuo posto</h2>
+      <h2>Iscrizioni chiuse</h2>
       <ul class="when-list">
         <li><span class="dot"></span><span><strong>Mercoledì 25 novembre 2026</strong> · 12:00&ndash;13:00</span></li>
-        <li><span class="dot"></span><span>Gratis, su <strong>Microsoft Teams</strong> · riceverai la registrazione</span></li>
+        <li><span class="dot"></span><span>La <strong>registrazione</strong> sarà disponibile a breve su questa pagina</span></li>
       </ul>
     </div>
 
-    <div class="form-card">
-      <div id="formWrapper">
-        <h3>Bastano nome ed email</h3>
-        <p class="form-sub">Il link per entrare arriva direttamente nella tua casella.</p>
-
-        <form id="webinarForm" novalidate>
-          <div class="field">
-            <label for="name">Nome e cognome</label>
-            <input type="text" id="name" name="name" autocomplete="name" required
-                   aria-describedby="nameErr">
-            <p class="err" id="nameErr">Inserisci il tuo nome.</p>
-          </div>
-
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required
-                   aria-describedby="emailErr">
-            <p class="err" id="emailErr">Inserisci un indirizzo email valido.</p>
-          </div>
-
-          <label class="privacy" for="privacy">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>Accetto la <a href="https://www.iubenda.com/privacy-policy/62712785" target="_blank" rel="noopener">privacy policy</a>.</span>
-          </label>
-
-          <button type="submit" class="btn btn-yellow btn-block" id="submitBtn">Riserva il mio posto &rarr;</button>
-          <p class="form-msg" id="formMsg" role="status"></p>
-        </form>
-      </div>
-
-      <div class="success-state" id="successState">
-        <div class="success-tick" aria-hidden="true">&#10003;</div>
-        <h3>Ci sei.</h3>
-        <p>Ti abbiamo appena scritto. Il link Teams ti arriva il giorno prima del live. Ci vediamo mercoledì 25 novembre.</p>
-        <a class="cal" id="calLink" target="_blank" rel="noopener" href="#">+ Aggiungi al calendario</a>
-      </div>
+    <div class="form-card closed-card">
+      <div class="success-tick" aria-hidden="true">&#9654;</div>
+      <h3>La registrazione arriva a breve</h3>
+      <p class="form-sub">Le iscrizioni al live sono chiuse. A breve trovi qui il video completo del talk con Laura Locatelli e Maurizio La Cava.</p>
     </div>
 
   </div>
@@ -510,8 +481,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
   <div class="wrap">
     <div class="panel">
       <h2>Slide e voce. Un'ora per presentare meglio.</h2>
-      <p>Gratis, live su Microsoft Teams. Iscriviti anche se non riesci a esserci, riceverai la registrazione.</p>
-      <a href="#formanchor" class="btn btn-yellow">Riserva il mio posto (registrazione inclusa) &rarr;</a>
+      <p>Le iscrizioni sono chiuse. La registrazione del talk arriverà a breve su questa pagina.</p>
       <p class="when">Mercoledì 25 novembre 2026 · 12:00&ndash;13:00 · Microsoft Teams</p>
     </div>
   </div>
@@ -529,109 +499,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
   </div>
 </footer>
 
-<script>
-(function () {
-  "use strict";
 
-  var CONFIG = {
-    ENDPOINT: "/api/webinar-handler",
-    WEBINAR_DATE: "2026-11-25",
-    WEBINAR_NAME: "Dalle slide alla scena - Laura Locatelli",
-    LANDING_URL: "https://webinar-talk-laura-locatelli.vercel.app"
-  };
-
-  /* Il link Teams non va nel calendario: arriva via email il giorno prima.
-     Cosi' la voce di calendario non va mai aggiornata. */
-  function buildCalendarUrl() {
-    var title = "MLC Podcast: Dalle slide alla scena, con Laura Locatelli";
-    var details =
-      "Maurizio La Cava intervista Laura Locatelli, live sul podcast MLC.\n\n" +
-      "Il link Microsoft Teams ti arriva via email il giorno prima.\n\n" + CONFIG.LANDING_URL;
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-      "&text=" + encodeURIComponent(title) +
-      "&dates=20261125T110000Z/20261125T120000Z" +
-      "&details=" + encodeURIComponent(details) +
-      "&location=" + encodeURIComponent("Microsoft Teams");
-  }
-
-  var form = document.getElementById("webinarForm");
-  var btn = document.getElementById("submitBtn");
-  var msg = document.getElementById("formMsg");
-  var wrapper = document.getElementById("formWrapper");
-  var success = document.getElementById("successState");
-  var nameInput = document.getElementById("name");
-  var emailInput = document.getElementById("email");
-  var nameErr = document.getElementById("nameErr");
-  var emailErr = document.getElementById("emailErr");
-  var BTN_LABEL = btn.innerHTML;
-
-  document.getElementById("calLink").href = buildCalendarUrl();
-
-  function setError(input, errEl, on) {
-    errEl.classList.toggle("show", on);
-    input.classList.toggle("invalid", on);
-  }
-
-  function validEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  }
-
-  nameInput.addEventListener("input", function () { setError(nameInput, nameErr, false); });
-  emailInput.addEventListener("input", function () { setError(emailInput, emailErr, false); });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    msg.classList.remove("show");
-
-    var name = nameInput.value.trim();
-    var email = emailInput.value.trim();
-    var ok = true;
-
-    if (!name) { setError(nameInput, nameErr, true); ok = false; }
-    if (!validEmail(email)) { setError(emailInput, emailErr, true); ok = false; }
-    if (!document.getElementById("privacy").checked) {
-      msg.textContent = "Per continuare accetta la privacy policy.";
-      msg.classList.add("show");
-      ok = false;
-    }
-    if (!ok) return;
-
-    btn.disabled = true;
-    btn.textContent = "Sto riservando il tuo posto...";
-
-    fetch(CONFIG.ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        webinarDate: CONFIG.WEBINAR_DATE,
-        webinarName: CONFIG.WEBINAR_NAME
-      })
-    })
-      .then(function (res) {
-        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-      })
-      .then(function (r) {
-        if (!r.ok || !r.data || r.data.success !== true) {
-          throw new Error((r.data && r.data.error) || "Registration failed");
-        }
-        wrapper.style.display = "none";
-        success.style.display = "block";
-        if (window.dataLayer) {
-          window.dataLayer.push({ event: "webinar_registration", webinar: CONFIG.WEBINAR_NAME });
-        }
-      })
-      .catch(function (err) {
-        console.error(err);
-        btn.disabled = false;
-        btn.innerHTML = BTN_LABEL;
-        msg.textContent = "Qualcosa non ha funzionato. Riprova, oppure scrivi a info@mlcpresentations.com.";
-        msg.classList.add("show");
-      });
-  });
-})();
-</script>
 
 </body>
 </html>
