@@ -12,7 +12,7 @@
  *   AC_API_KEY      ActiveCampaign API key
  *   AC_LIST_NAME    WEBINARS                            (verified: list id 31)
  *   AC_TAG_NAME     [registered] 2026_11_25_TalkLaura   (optional, defaults below)
- *   ALLOWED_ORIGIN  https://talk.mlcpresentations.com
+ *   ALLOWED_ORIGIN  https://mlc-talk.vercel.app
  *   SETUP_TOKEN     random string, used once for /api/webinar-handler?setup=1&token=...
  */
 

@@ -5,7 +5,7 @@ cd /d "%~dp0"
 
 echo.
 echo ==========================================================
-echo   PUBBLICA / AGGIORNA  talk.mlcpresentations.com
+echo   PUBBLICA / AGGIORNA  mlc-talk.vercel.app
 echo   Repo: LauraFazio/webinar-talk-laura-locatelli
 echo ==========================================================
 echo.
@@ -50,7 +50,7 @@ if %errorlevel%==0 (
 echo OK, nessuna chiave trovata.
 
 set MSG=%~1
-if "%MSG%"=="" set MSG=Archivio talk + landing talk Igor Macori (27 gen 2027)
+if "%MSG%"=="" set MSG=Aggiornamento talk MLC
 
 echo.
 echo --- Salvo le modifiche ---
@@ -68,7 +68,7 @@ if %errorlevel% neq 0 goto errore
 echo.
 echo ==========================================================
 echo   FATTO. Aspetta un minuto, poi apri:
-echo   https://talk.mlcpresentations.com/scrollytelling
+echo   https://mlc-talk.vercel.app/scrollytelling
 echo ==========================================================
 echo.
 pause

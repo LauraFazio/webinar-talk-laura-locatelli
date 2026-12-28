@@ -1,4 +1,4 @@
-# MLC Talk · talk.mlcpresentations.com
+# MLC Talk · mlc-talk.vercel.app
 
 Archivio dei talk live di MLC (i webinar stanno su `webinar.mlcpresentations.com`, repo separato).
 La radice è l'hub (prossimo talk + talk passati), ogni talk ha la sua cartella.
@@ -21,5 +21,5 @@ La radice è l'hub (prossimo talk + talk passati), ogni talk ha la sua cartella.
 
 ## Variabili ambiente (Vercel, Production + Preview)
 
-`AC_API_URL`, `AC_API_KEY`, `AC_LIST_NAME` (default `WEBINARS`), `ALLOWED_ORIGIN=https://talk.mlcpresentations.com`, `SETUP_TOKEN`.
+`AC_API_URL`, `AC_API_KEY`, `AC_LIST_NAME` (default `WEBINARS`), `ALLOWED_ORIGIN=https://mlc-talk.vercel.app`, `SETUP_TOKEN`.
 Non committare mai questi valori. Controllo tag e lista: `/api/register-igor?setup=1&token=SETUP_TOKEN`.

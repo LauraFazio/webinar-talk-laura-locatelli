@@ -13,7 +13,7 @@
  *   AC_LIST_NAME    WEBINARS                            (verified: list id 31)
  *   AC_TAG_IGOR     optional override. NOT AC_TAG_NAME: on this Vercel project that variable
  *                   belongs to the Laura Locatelli talk (api/webinar-handler.js).
- *   ALLOWED_ORIGIN  https://talk.mlcpresentations.com
+ *   ALLOWED_ORIGIN  https://mlc-talk.vercel.app
  *   SETUP_TOKEN     random string, used once for /api/register-igor?setup=1&token=...
  */
 
