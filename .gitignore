@@ -6,13 +6,9 @@ node_modules/
 webinar-handler.php
 .DS_Store
 Thumbs.db
-source-assets/
 *.xlsx
 ~$*
 publish-log.txt
-0 - PUBBLICA AUTO.bat
 push-err.txt
-0 - AGGIORNA AUTO.bat
-assets/Final_hero
-visual/
-_archivio_data_17nov/
+_materiali-talk-igor/
+0 - PUBBLICA AUTO.bat
