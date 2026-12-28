@@ -462,7 +462,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
       <div class="success-state" id="successState">
         <div class="success-tick" aria-hidden="true">&#10003;</div>
         <h3>Ci sei.</h3>
-        <p>Ti abbiamo appena scritto. Il link Teams ti arriva il giorno prima del live. Ci vediamo mercoledì 27 gennaio.</p>
+        <p>Ti abbiamo appena scritto. Nella mail trovi già il link Teams per entrare. Ci vediamo mercoledì 27 gennaio.</p>
         <a class="cal" id="calLink" target="_blank" rel="noopener" href="#">+ Aggiungi al calendario</a>
       </div>
     </div>
@@ -609,14 +609,13 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:.85rem;}
     LANDING_URL: "https://mlc-talk.vercel.app/scrollytelling"
   };
 
-  /* Il link Teams non va nel calendario: arriva via email il giorno prima.
-     Cosi' la voce di calendario non va mai aggiornata.
+  /* Il link Teams non va in questa pagina, che e' pubblica: sta nella mail di conferma.
      27/01/2027 12:00-13:00 CET = 11:00-12:00 UTC. */
   function buildCalendarUrl() {
     var title = "MLC Talk: Dallo storytelling allo scrollytelling, con Igor Macori";
     var details =
       "Maurizio La Cava e Igor Macori, live con due demo.\n\n" +
-      "Il link Microsoft Teams ti arriva via email il giorno prima.\n\n" + CONFIG.LANDING_URL;
+      "Il link Microsoft Teams è nella mail di conferma.\n\n" + CONFIG.LANDING_URL;
     return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent(title) +
       "&dates=20270127T110000Z/20270127T120000Z" +
