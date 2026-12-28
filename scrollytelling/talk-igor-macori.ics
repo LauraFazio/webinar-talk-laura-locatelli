@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MLC Presentation Design//MLC Talk//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:talk-igor-macori-20270127@mlc-talk.vercel.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270127T110000Z
+DTEND:20270127T120000Z
+SUMMARY:MLC Talk: Dallo storytelling allo scrollytelling\, con Igor Macori
+DESCRIPTION:Maurizio La Cava e Igor Macori\, live con due demo.\n\nIl link 
+ per entrare su Microsoft Teams è nella mail di conferma dell'iscrizione.\
+ n\nhttps://mlc-talk.vercel.app/scrollytelling
+LOCATION:Microsoft Teams
+URL:https://mlc-talk.vercel.app/scrollytelling
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MLC Talk tra 15 minuti
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
